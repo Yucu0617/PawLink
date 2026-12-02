@@ -1,0 +1,40 @@
+graph ERD {
+  graph [rankdir=TB, splines=polyline, nodesep=0.55, ranksep=0.9, fontname="Noto Sans CJK TC", bgcolor="white", pad=0.3];
+  node [fontname="Noto Sans CJK TC", fontsize=12]; edge [fontname="Noto Sans CJK TC", fontsize=11];
+  MEMBER [shape=box, label="MEMBER"];
+  PET [shape=box, label="PET"];
+  APPLICATION [shape=box, label="ADOPTION\nAPPLICATION"];
+  APPOINTMENT [shape=box, label="VISIT\nAPPOINTMENT"];
+  RECORD [shape=box, label="ADOPTION\nRECORD"];
+  // Attributes
+  m_id [shape=ellipse,label="會員編號\nmember_id",style=bold]; m_name [shape=ellipse,label="姓名\nname"];
+  m_email [shape=ellipse,label="Email\nemail"]; m_phone [shape=ellipse,label="電話\nphone"];
+  m_date [shape=ellipse,label="註冊日期\ncreated_at"];
+  p_id [shape=ellipse,label="寵物編號\npet_id",style=bold]; p_name [shape=ellipse,label="名稱\nname"];
+  p_species [shape=ellipse,label="種類\nspecies"]; p_gender [shape=ellipse,label="性別\ngender"];
+  p_age [shape=ellipse,label="年齡\nage"];
+  p_status [shape=ellipse,label="認養狀態\nstatus"];
+  p_health [shape=ellipse,label="健康資訊\nhealth_info"];
+  a_id [shape=ellipse,label="申請編號\napplication_id",style=bold]; a_date [shape=ellipse,label="申請日期\ncreated_at"];
+  a_status [shape=ellipse,label="申請狀態\nstatus"]; a_note [shape=ellipse,label="備註\nnote"];
+  v_id [shape=ellipse,label="預約編號\nappointment_id",style=bold]; v_time [shape=ellipse,label="預約日期時間\nvisit_datetime"];
+  v_status [shape=ellipse,label="預約狀態\nstatus"]; v_note [shape=ellipse,label="備註\nnote"];
+  r_id [shape=ellipse,label="紀錄編號\nrecord_id",style=bold]; r_date [shape=ellipse,label="認養日期\nadopted_at"];
+  r_note [shape=ellipse,label="追蹤備註\nfollowup_note"];
+  MEMBER -- m_id; MEMBER -- m_name; MEMBER -- m_email; MEMBER -- m_phone; MEMBER -- m_date;
+  PET -- p_id; PET -- p_name; PET -- p_species; PET -- p_gender; PET -- p_age; PET -- p_status; PET -- p_health;
+  APPLICATION -- a_id; APPLICATION -- a_date; APPLICATION -- a_status; APPLICATION -- a_note;
+  APPOINTMENT -- v_id; APPOINTMENT -- v_time; APPOINTMENT -- v_status; APPOINTMENT -- v_note;
+  RECORD -- r_id; RECORD -- r_date; RECORD -- r_note;
+  REL1 [shape=diamond,label="提出\nAPPLIES"];
+  REL2 [shape=diamond,label="針對\nFOR"];
+  REL3 [shape=diamond,label="預約\nBOOKS"];
+  REL4 [shape=diamond,label="完成\nFINALIZES"];
+  MEMBER -- REL1 [label="1"] ; REL1 -- APPLICATION [label="N"];
+  PET -- REL2 [label="1"] ; REL2 -- APPLICATION [label="N"];
+  APPLICATION -- REL3 [label="1"] ; REL3 -- APPOINTMENT [label="N"];
+  APPLICATION -- REL4 [label="1"] ; REL4 -- RECORD [label="0..1"];
+  {rank=same; MEMBER; REL1; APPLICATION; REL2; PET;}
+  {rank=same; APPOINTMENT; REL3;}
+  {rank=same; RECORD; REL4;}
+}

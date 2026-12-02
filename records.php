@@ -1,0 +1,2 @@
+<?php require 'db.php'; $rows=$pdo->query('SELECT * FROM AdoptionRecords ORDER BY 1 DESC')->fetchAll(); ?>
+<h1>認養紀錄</h1><table border='1' cellpadding='8'><tr><?php if($rows): foreach(array_keys($rows[0]) as $k) echo '<th>'.htmlspecialchars($k).'</th>'; endforeach ?></tr><?php foreach($rows as $r): ?><tr><?php foreach($r as $v) echo '<td>'.htmlspecialchars((string)$v).'</td>'; ?></tr><?php endforeach ?></table><p><a href='index.php'>返回首頁</a></p>
